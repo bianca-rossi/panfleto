@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Colaborativa de Materiais - Engenharia de Computação</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy-dark: #0B1A2E;
+            --navy-medium: #1B3A5F;
+            --blue-dark: #1E3A5F;
+            --blue-medium: #2C5F8D;
+            --blue-accent: #3B7FC4;
+            --blue-light: #5B9FD5;
+            --gray-bg: #F8FAFC;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+        }
+
+        @media print {
+            body {
+                background: white !important;
+            }
+            .container {
+                box-shadow: none !important;
+                border: none !important;
+            }
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #0B1A2E 0%, #1B3A5F 50%, #2C5F8D 100%);
+            padding: 2rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2px;
+            box-shadow: 0 25px 50px -12px rgba(11, 26, 46, 0.6);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-medium) 50%, var(--blue-dark) 100%);
+            color: white;
+            padding: 3rem 3rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(91, 159, 213, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            display: inline-block;
+            background: var(--blue-accent);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #A5C9E8;
+            font-weight: 400;
+            max-width: 600px;
+        }
+
+        .content {
+            padding: 3rem;
+        }
+
+        .problem-section {
+            background: linear-gradient(135deg, #EBF4FF 0%, #D6E9FA 100%);
+            padding: 2rem;
+            border-left: 4px solid var(--blue-medium);
+            margin-bottom: 2.5rem;
+            border-radius: 2px;
+        }
+
+        .problem-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--navy-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .problem-section h2 svg {
+            stroke: var(--blue-medium);
+            flex-shrink: 0;
+        }
+
+        .problem-section p {
+            color: var(--text-primary);
+            font-size: 1.05rem;
+        }
+
+        .solution-intro {
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 2.5rem;
+            font-weight: 600;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .feature-card {
+            background: var(--gray-bg);
+            padding: 1.75rem;
+            border-radius: 2px;
+            border-left: 3px solid var(--blue-medium);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(28, 58, 95, 0.15);
+            border-left-color: var(--blue-accent);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .feature-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--blue-medium);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--navy-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .differentials {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--blue-dark) 100%);
+            color: white;
+            padding: 2.5rem;
+            margin: 0 -3rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .differentials h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .diff-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .diff-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .diff-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--blue-accent);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .diff-label {
+            font-size: 0.875rem;
+            color: var(--blue-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .diff-text {
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .target-audience {
+            margin-bottom: 2.5rem;
+        }
+
+        .target-audience h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--navy-dark);
+        }
+
+        .audience-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, var(--blue-medium) 0%, var(--blue-accent) 100%);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .architecture {
+            background: var(--gray-bg);
+            padding: 2rem;
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            border: 1px solid #E2E8F0;
+        }
+
+        .architecture h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--navy-dark);
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tech-column {
+            flex: 1;
+        }
+
+        .tech-column h4 {
+            font-size: 0.875rem;
+            color: var(--blue-medium);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .tech-column ul {
+            list-style: none;
+        }
+
+        .tech-column li {
+            padding: 0.4rem 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .tech-column li::before {
+            content: "▹ ";
+            color: var(--blue-medium);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .value-proposition {
+            background: linear-gradient(135deg, #D6E9FA 0%, #B3D7F0 100%);
+            padding: 2rem;
+            border-radius: 2px;
+            text-align: center;
+            margin-bottom: 0;
+            border: 2px solid var(--blue-medium);
+        }
+
+        .value-proposition h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            color: var(--navy-dark);
+            margin-bottom: 1rem;
+        }
+
+        .value-proposition p {
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--blue-dark) 100%);
+            color: white;
+            padding: 1.5rem 3rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-item svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--blue-light);
+        }
+
+        .footer-divider {
+            width: 1px;
+            height: 16px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .developer-credit {
+            color: var(--blue-light);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">ECOT11A - Engenharia de Software</div>
+                <h1>Plataforma Colaborativa de Materiais</h1>
+                <p class="subtitle">Centralize, compartilhe e encontre materiais acadêmicos de forma inteligente e colaborativa</p>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="problem-section">
+                <h2>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="6"></circle>
+                        <circle cx="12" cy="12" r="2"></circle>
+                    </svg>
+                    O Problema
+                </h2>
+                <p>Atualmente, os alunos de Engenharia de Computação enfrentam dificuldades para encontrar e compartilhar materiais acadêmicos. O Google Drive compartilhado existente depende de um único administrador, criando um gargalo que impede a atualização ágil e colaborativa de conteúdos essenciais para o aprendizado.</p>
+            </div>
+
+            <p class="solution-intro">A solução é uma plataforma web totalmente colaborativa, onde qualquer aluno pode contribuir com materiais, encontrar recursos relevantes e acompanhar atualizações de suas disciplinas em tempo real.</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h3>Autenticação Segura</h3>
+                    <p>Login com senha própria ou integração com Google OAuth. Sistema completo de recuperação de senha por email e conformidade total com LGPD.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3>Upload Inteligente</h3>
+                    <p>Envie PDFs, imagens, vídeos e links de até 200MB. Sistema de validação automática e organização por metadados (disciplina, professor, tipo, período).</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </div>
+                    <h3>Busca Avançada</h3>
+                    <p>Encontre materiais com busca por palavras-chave, filtros combinados e resultados em até 5 segundos. Suporte para múltiplos critérios simultâneos.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3>Favoritos Personalizados</h3>
+                    <p>Salve seus materiais mais importantes e organize sua biblioteca pessoal para acesso rápido durante os estudos.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    <h3>Gestão de Disciplinas</h3>
+                    <p>Cadastre as matérias que está cursando no semestre e acompanhe novos materiais de forma personalizada.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                    </div>
+                    <h3>Notificações Inteligentes</h3>
+                    <p>Receba alertas por email sempre que novos materiais forem publicados nas suas disciplinas cadastradas.</p>
+                </div>
+            </div>
+
+            <div class="differentials">
+                <h2>Por Que a Plataforma é Diferente?</h2>
+                <div class="diff-list">
+                    <div class="diff-item">
+                        <div class="diff-number">01</div>
+                        <div class="diff-label">Colaboração</div>
+                        <p class="diff-text">Qualquer aluno pode contribuir, eliminando o gargalo de dependência de um único administrador</p>
+                    </div>
+                    <div class="diff-item">
+                        <div class="diff-number">02</div>
+                        <div class="diff-label">Encontrabilidade</div>
+                        <p class="diff-text">Sistema de busca otimizado com filtros inteligentes garante que você encontre exatamente o que precisa</p>
+                    </div>
+                    <div class="diff-item">
+                        <div class="diff-number">03</div>
+                        <div class="diff-label">Personalização</div>
+                        <p class="diff-text">Acompanhamento customizado das suas disciplinas com notificações automáticas de novos conteúdos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="target-audience">
+                <h2>Público-Alvo</h2>
+                <div class="audience-tags">
+                    <span class="tag">Alunos de Engenharia de Computação</span>
+                    <span class="tag">Todos os Períodos</span>
+                    <span class="tag">UNIFEI - Itajubá</span>
+                    <span class="tag">Estudantes Colaborativos</span>
+                </div>
+            </div>
+
+            <div class="architecture">
+                <h2>Arquitetura Técnica de Alto Nível</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Desenvolvido com metodologia ágil (Scrum) e entrega incremental ao longo de 10 semanas</p>
+                
+                <div class="tech-stack">
+                    <div class="tech-column">
+                        <h4>Frontend</h4>
+                        <ul>
+                            <li>React.js (Interface)</li>
+                            <li>TypeScript (Tipagem)</li>
+                            <li>Tailwind CSS (Estilo)</li>
+                            <li>Design Responsivo</li>
+                        </ul>
+                    </div>
+                    <div class="tech-column">
+                        <h4>Backend</h4>
+                        <ul>
+                            <li>Node.js / Python</li>
+                            <li>PostgreSQL (Banco)</li>
+                            <li>JWT (Autenticação)</li>
+                            <li>OAuth 2.0 (Google)</li>
+                        </ul>
+                    </div>
+                    <div class="tech-column">
+                        <h4>Infraestrutura</h4>
+                        <ul>
+                            <li>Cloud Storage (S3/Azure)</li>
+                            <li>Search Engine (indexação)</li>
+                            <li>Email Service (notificações)</li>
+                            <li>CI/CD Automatizado</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="value-proposition">
+                <h2>Proposta de Valor</h2>
+                <p>A plataforma transforma o acesso ao conhecimento acadêmico em uma experiência <strong>colaborativa, eficiente e inteligente</strong>, empoderando os alunos a serem protagonistas na construção e compartilhamento do conhecimento coletivo da Engenharia de Computação.</p>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-info">
+                <div class="footer-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Laboratório 8 - ECOT11A</span>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                    <span>UNIFEI</span>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span class="developer-credit">Desenvolvido por Bianca Rossi - 2022001607</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
